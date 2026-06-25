@@ -74,8 +74,10 @@ def write_batch(config: LauncherConfig, model: ModelEntry, harness: HarnessDefin
 
 
 def _render_nudge_block(model: ModelEntry, profile: str) -> str:
-    root = Path(model.nudge.watchdog_root)
-    starter = root / "start-v2-watchdog-elevated.ps1"
+    if model.nudge.watchdog_root:
+        starter = Path(model.nudge.watchdog_root) / "start-v2-watchdog-elevated.ps1"
+    else:
+        starter = Path(__file__).resolve().parent / "watchdog" / "start_watchdog_elevated.ps1"
     parent_pid = Path(__file__).resolve().parent / "windows_parent_pid.ps1"
     return f"""
 REM Start watchdog for this exact launcher window/profile.
@@ -87,4 +89,3 @@ if defined PI_LAUNCHER_PID powershell -NoProfile -ExecutionPolicy Bypass -File "
 
 def launch_batch(path: Path) -> None:
     os.startfile(str(path))
-

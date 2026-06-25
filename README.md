@@ -20,6 +20,7 @@ This repo is the clean rewrite scaffold. The first working slice includes:
 - endpoint probing for OpenAI-compatible `/v1/models`
 - batch command rendering for known and custom harnesses
 - a minimal Tkinter UI for viewing models/harnesses and adding endpoints
+- bundled watchdog core from Pi-Nudge-Watchdog, including loop-guard nudges
 
 ## Configuration
 
@@ -74,4 +75,3 @@ python -m nudge_launcher.cli init
 python -m nudge_launcher.cli scan --endpoint http://127.0.0.1:8000
 python -m nudge_launcher.cli render --model deepseek-v4-flash --harness pi
 ```
-

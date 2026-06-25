@@ -16,7 +16,7 @@ def _default_generated_dir() -> str:
 
 
 def _default_watchdog_root() -> str:
-    return str(Path("D:/coding/Pi-Nudge-Watchdog"))
+    return ""
 
 
 @dataclass

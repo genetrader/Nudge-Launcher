@@ -14,7 +14,7 @@ class DiscoveryRendererTests(unittest.TestCase):
         model = ModelEntry(id="m", name="M", model_id="model", endpoint="http://127.0.0.1:8000")
         harness = next(h for h in cfg.harnesses if h.id == "pi")
         text = render_batch(cfg, model, harness)
-        self.assertIn("start-v2-watchdog-elevated.ps1", text)
+        self.assertIn("start_watchdog_elevated.ps1", text)
         self.assertIn("nudge: on", text)
 
     def test_render_omits_watchdog_when_model_disabled(self):
@@ -43,4 +43,3 @@ class DiscoveryRendererTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

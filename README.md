@@ -1,6 +1,12 @@
 # Nudge Launcher
 
-Nudge Launcher is a customizable Windows-first launcher for local and API-backed coding models. It combines:
+Nudge Launcher is a customizable Windows-first launcher for local and API-backed coding models. It gives you one place to register model endpoints, API providers, and coding harnesses, then generate or launch the right command with the right environment every time. It also bundles Pi-Nudge-Watchdog so each model can opt into automatic recovery nudges and loop-guard behavior when long-running local sessions stall.
+
+It is designed for the annoying failure modes that show up when using open models for real coding work: local proxies timing out, sessions stopping after transient errors, launch scripts drifting out of sync with model configs, and hardcoded one-off wrappers becoming impossible to reuse. Instead of hand-editing batch files for every model or harness, you can probe OpenAI-compatible endpoints, add custom APIs, scan folders for known harnesses, and decide per model whether the watchdog should launch with it.
+
+![Nudge Launcher screenshot](assets/nudge-launcher-screenshot.png)
+
+Nudge Launcher combines:
 
 - model/API endpoint management
 - known and custom harness launchers

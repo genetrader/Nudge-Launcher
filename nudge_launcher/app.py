@@ -76,8 +76,8 @@ class NudgeLauncherApp(tk.Tk):
 
         actions = ttk.Frame(right)
         actions.pack(fill=tk.X, pady=12)
-        ttk.Button(actions, text="Render Script", command=self.render_selected).pack(side=tk.LEFT)
-        ttk.Button(actions, text="Launch", command=self.launch_selected).pack(side=tk.LEFT, padx=8)
+        ttk.Button(actions, text="Render Script", width=14, command=self.render_selected).pack(side=tk.LEFT)
+        ttk.Button(actions, text="Launch", width=10, command=self.launch_selected).pack(side=tk.LEFT, padx=8)
 
         manage = ttk.Notebook(right)
         manage.pack(fill=tk.BOTH, expand=True, pady=(0, 8))

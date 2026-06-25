@@ -185,6 +185,36 @@ def upsert_model(config: LauncherConfig, model: ModelEntry) -> None:
     config.models.append(model)
 
 
+def upsert_api_provider(config: LauncherConfig, provider: ApiProvider) -> None:
+    for index, existing in enumerate(config.api_providers):
+        if existing.id == provider.id:
+            config.api_providers[index] = provider
+            return
+    config.api_providers.append(provider)
+
+
+def upsert_harness(config: LauncherConfig, harness: HarnessDefinition) -> None:
+    for index, existing in enumerate(config.harnesses):
+        if existing.id == harness.id:
+            config.harnesses[index] = harness
+            return
+    config.harnesses.append(harness)
+
+
+def remove_api_provider(config: LauncherConfig, provider_id: str) -> bool:
+    before = len(config.api_providers)
+    config.api_providers = [p for p in config.api_providers if p.id != provider_id]
+    return len(config.api_providers) != before
+
+
+def remove_harness(config: LauncherConfig, harness_id: str) -> bool:
+    before = len(config.harnesses)
+    config.harnesses = [h for h in config.harnesses if h.id != harness_id]
+    if config.settings.default_harness_id == harness_id:
+        config.settings.default_harness_id = config.harnesses[0].id if config.harnesses else ""
+    return len(config.harnesses) != before
+
+
 def slugify(value: str) -> str:
     allowed = []
     for char in value.lower():

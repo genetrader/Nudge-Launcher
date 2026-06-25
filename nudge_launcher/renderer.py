@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 from .config import HarnessDefinition, LauncherConfig, ModelEntry, slugify
+from .discovery import normalize_endpoint
 
 
 def profile_name(model: ModelEntry, harness: HarnessDefinition) -> str:
@@ -18,6 +19,8 @@ def render_batch(config: LauncherConfig, model: ModelEntry, harness: HarnessDefi
     provider = provider_name(model)
     profile = profile_name(model, harness)
     generated_dir = Path(config.settings.generated_dir)
+    base_url = normalize_endpoint(model.endpoint)
+    api_base = f"{base_url}/v1"
     nudge_block = ""
     if model.nudge.enabled and harness.supports_nudge:
         nudge_block = _render_nudge_block(model, profile)
@@ -26,8 +29,8 @@ def render_batch(config: LauncherConfig, model: ModelEntry, harness: HarnessDefi
         provider=provider,
         profile=profile,
         model_id=model.model_id,
-        endpoint=model.endpoint.rstrip("/") + "/v1",
-        base_url=model.endpoint.rstrip("/"),
+        endpoint=api_base,
+        base_url=base_url,
         context_window=model.context_window,
         max_tokens=model.max_tokens,
         extra_args="%*",
@@ -37,8 +40,8 @@ def render_batch(config: LauncherConfig, model: ModelEntry, harness: HarnessDefi
         "@echo off",
         f"title {harness.label} - {profile}",
         "set OPENAI_API_KEY=llamacpp-local",
-        f"set OPENAI_BASE_URL={model.endpoint.rstrip('/')}/v1",
-        f"set OPENAI_API_BASE={model.endpoint.rstrip('/')}/v1",
+        f"set OPENAI_BASE_URL={api_base}",
+        f"set OPENAI_API_BASE={api_base}",
         f"set NUDGE_LAUNCHER_PROFILE={profile}",
         f"set NUDGE_LAUNCHER_MODEL={model.id}",
     ]

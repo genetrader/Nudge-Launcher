@@ -19,7 +19,8 @@ This repo is the clean rewrite scaffold. The first working slice includes:
 - model-level `nudge.enabled` toggle
 - endpoint probing for OpenAI-compatible `/v1/models`
 - batch command rendering for known and custom harnesses
-- a minimal Tkinter UI for viewing models/harnesses and adding endpoints
+- a Tkinter UI for viewing models, adding endpoints, managing API providers, and managing harnesses
+- folder scanning for known harness executables such as Pi, OMP, Codex, OpenClaude, OpenCode, and Aider
 - bundled watchdog core from Pi-Nudge-Watchdog, including loop-guard nudges
 
 ## Configuration
@@ -53,6 +54,25 @@ Each model can decide whether the watchdog launches with it:
   }
 }
 ```
+
+## Customization
+
+Use the UI to add OpenAI-compatible local or hosted APIs, then probe an endpoint to import its `/v1/models` list. Use the Harnesses tab to add custom command templates or scan a folder for known harness executables.
+
+Harness command templates can use these fields:
+
+```text
+{provider}
+{profile}
+{model_id}
+{endpoint}
+{base_url}
+{context_window}
+{max_tokens}
+{extra_args}
+```
+
+The launcher starts the watchdog only when both the selected model and selected harness allow it. This keeps fragile or non-Pi harnesses from receiving automatic `continue` nudges unless you explicitly configure that path.
 
 ## Development
 

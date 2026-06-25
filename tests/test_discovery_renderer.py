@@ -40,6 +40,14 @@ class DiscoveryRendererTests(unittest.TestCase):
         text = render_batch(cfg, model, harness)
         self.assertIn('custom-agent --url "http://127.0.0.1:8000/v1"', text)
 
+    def test_render_does_not_double_append_v1(self):
+        cfg = default_config()
+        model = ModelEntry(id="m", name="M", model_id="model", endpoint="http://127.0.0.1:8000/v1")
+        harness = next(h for h in cfg.harnesses if h.id == "pi")
+        text = render_batch(cfg, model, harness)
+        self.assertIn("set OPENAI_BASE_URL=http://127.0.0.1:8000/v1", text)
+        self.assertNotIn("/v1/v1", text)
+
 
 if __name__ == "__main__":
     unittest.main()

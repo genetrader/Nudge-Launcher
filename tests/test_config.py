@@ -2,7 +2,20 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from nudge_launcher.config import ModelEntry, config_from_dict, default_config, load_config, save_config, upsert_model
+from nudge_launcher.config import (
+    ApiProvider,
+    HarnessDefinition,
+    ModelEntry,
+    config_from_dict,
+    default_config,
+    load_config,
+    remove_api_provider,
+    remove_harness,
+    save_config,
+    upsert_api_provider,
+    upsert_harness,
+    upsert_model,
+)
 
 
 class ConfigTests(unittest.TestCase):
@@ -32,7 +45,34 @@ class ConfigTests(unittest.TestCase):
         cfg = config_from_dict({"models": []})
         self.assertTrue(cfg.harnesses)
 
+    def test_upsert_api_provider_replaces_existing(self):
+        cfg = default_config()
+        upsert_api_provider(cfg, ApiProvider(id="local", name="Local", base_url="http://127.0.0.1:8000/v1"))
+        upsert_api_provider(cfg, ApiProvider(id="local", name="Local 2", base_url="http://127.0.0.1:8891/v1"))
+        providers = [p for p in cfg.api_providers if p.id == "local"]
+        self.assertEqual(len(providers), 1)
+        self.assertEqual(providers[0].base_url, "http://127.0.0.1:8891/v1")
+
+    def test_remove_harness_updates_default(self):
+        cfg = default_config()
+        upsert_harness(
+            cfg,
+            HarnessDefinition(
+                id="custom",
+                name="Custom",
+                label="Cstm",
+                command_template='custom --model "{model_id}" {extra_args}',
+                known=False,
+            ),
+        )
+        cfg.settings.default_harness_id = "custom"
+        self.assertTrue(remove_harness(cfg, "custom"))
+        self.assertNotEqual(cfg.settings.default_harness_id, "custom")
+
+    def test_remove_api_provider_reports_missing(self):
+        cfg = default_config()
+        self.assertFalse(remove_api_provider(cfg, "missing"))
+
 
 if __name__ == "__main__":
     unittest.main()
-

@@ -72,7 +72,7 @@ class HarnessDefinition:
 class LauncherSettings:
     generated_dir: str = field(default_factory=_default_generated_dir)
     default_harness_id: str = "pi"
-    scan_hosts: list[str] = field(default_factory=lambda: ["127.0.0.1", "192.168.1.127", "192.168.1.159"])
+    scan_hosts: list[str] = field(default_factory=lambda: ["127.0.0.1", "localhost"])
     scan_ports: list[int] = field(default_factory=lambda: [8000, 8001, 8080, 8081, 8088, 8891, 8893, 8895])
 
 

@@ -42,10 +42,10 @@ Each model can decide whether the watchdog launches with it:
 
 ```json
 {
-  "id": "deepseek-v4-flash",
-  "name": "DeepSeek V4 Flash",
-  "endpoint": "http://192.168.1.127:8000",
-  "model_id": "deepseek-v4-flash",
+  "id": "local-coding-model",
+  "name": "Local Coding Model",
+  "endpoint": "http://127.0.0.1:8000",
+  "model_id": "local-coding-model",
   "context_window": 1000000,
   "nudge": {
     "enabled": true,

@@ -1,0 +1,19 @@
+[project]
+name = "nudge-launcher"
+version = "0.1.0"
+description = "Customizable local/API model launcher with integrated nudge watchdog and loop guard."
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+  { name = "Nudge Launcher Contributors" }
+]
+dependencies = []
+
+[project.scripts]
+nudge-launcher = "nudge_launcher.app:main"
+nudge-launcher-cli = "nudge_launcher.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
